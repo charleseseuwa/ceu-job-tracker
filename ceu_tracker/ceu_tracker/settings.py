@@ -30,6 +30,9 @@ ALLOWED_HOSTS = ["127.0.0.1", "localhost"]
 if "WEBSITE_HOSTNAME" in os.environ:
     ALLOWED_HOSTS.append(os.environ["WEBSITE_HOSTNAME"])
 
+CSRF_TRUSTED_ORIGINS = []
+if "WEBSITE_HOSTNAME" in os.environ:
+    CSRF_TRUSTED_ORIGINS.append(f"https://{os.environ['WEBSITE_HOSTNAME']}")
 
 # Application definition
 
