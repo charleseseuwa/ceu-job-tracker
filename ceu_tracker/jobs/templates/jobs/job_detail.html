@@ -1,0 +1,14 @@
+{% extends "jobs/base.html" %}
+{% block content %}
+<h2>{{ job.client_name }} — {{ job.service_type }}</h2>
+<p>Phone: {{ job.phone }}</p>
+<p>Status: {{ job.status }}</p>
+<p>{{ job.description }}</p>
+<p>Created: {{ job.created_at }}</p>
+<h3>Update this job</h3>
+<form method="post">
+  {% csrf_token %}
+  {{ form.as_p }}
+  <button type="submit">Save changes</button>
+</form>
+{% endblock %}
